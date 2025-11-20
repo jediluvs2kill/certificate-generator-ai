@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate of Honor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Certificate Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <!-- HTML2Canvas for download functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+      /* Custom Font Classes */
+      .font-header { font-family: 'Cinzel', serif; }
+      .font-script { font-family: 'Great Vibes', cursive; }
+      .font-serif-text { font-family: 'Playfair Display', serif; }
+      .font-body { font-family: 'Lato', sans-serif; }
+      
+      /* Print specific styles to ensure only the certificate prints */
+      @media print {
+        @page {
+            size: landscape;
+            margin: 0;
+        }
+        body {
+            background: white;
+        }
+        .no-print {
+            display: none !important;
+        }
+        .print-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: none;
+            margin: 0;
+            padding: 0;
+        }
+        /* Force background graphics for the certificate texture */
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+    <div id="root"></div>
+  </body>
+</html>
